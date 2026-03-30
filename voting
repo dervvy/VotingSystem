@@ -1,0 +1,485 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict E6fTEVyPRhEt9EHkj2OyYtYFyNfU08CYPbxns523aNUvJ6AF3F4a0PwzkqZwIRv
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-03-31 00:42:49
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 228 (class 1259 OID 16562)
+-- Name: app_user; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.app_user (
+    id integer NOT NULL,
+    username character varying(50) NOT NULL,
+    password character varying(255) NOT NULL,
+    role character varying(50) DEFAULT 'USER'::character varying NOT NULL
+);
+
+
+ALTER TABLE public.app_user OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 16561)
+-- Name: app_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.app_user_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.app_user_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4965 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: app_user_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.app_user_id_seq OWNED BY public.app_user.id;
+
+
+--
+-- TOC entry 226 (class 1259 OID 16537)
+-- Name: choice; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.choice (
+    id integer NOT NULL,
+    question_id integer NOT NULL,
+    user_id integer NOT NULL,
+    choice_user text NOT NULL
+);
+
+
+ALTER TABLE public.choice OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 16536)
+-- Name: choice_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.choice_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.choice_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4966 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: choice_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.choice_id_seq OWNED BY public.choice.id;
+
+
+--
+-- TOC entry 222 (class 1259 OID 16501)
+-- Name: question; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.question (
+    id integer NOT NULL,
+    vote_id integer NOT NULL,
+    content text NOT NULL,
+    date_vote date DEFAULT CURRENT_DATE NOT NULL
+);
+
+
+ALTER TABLE public.question OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 16500)
+-- Name: question_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.question_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.question_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4967 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: question_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.question_id_seq OWNED BY public.question.id;
+
+
+--
+-- TOC entry 220 (class 1259 OID 16488)
+-- Name: vote; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.vote (
+    id integer NOT NULL,
+    title character varying(255) NOT NULL,
+    date_start date NOT NULL,
+    date_finish date NOT NULL,
+    status character varying(50) DEFAULT 'PLANNED'::character varying NOT NULL
+);
+
+
+ALTER TABLE public.vote OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 16487)
+-- Name: vote_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.vote_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.vote_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4968 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: vote_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.vote_id_seq OWNED BY public.vote.id;
+
+
+--
+-- TOC entry 224 (class 1259 OID 16520)
+-- Name: voting_user; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.voting_user (
+    id integer NOT NULL,
+    last_name character varying(100) NOT NULL,
+    first_name character varying(100) NOT NULL,
+    email character varying(255) NOT NULL,
+    phone character varying(20),
+    status character varying(50) DEFAULT 'NOT_VOTED'::character varying NOT NULL
+);
+
+
+ALTER TABLE public.voting_user OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 16519)
+-- Name: voting_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.voting_user_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.voting_user_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4969 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: voting_user_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.voting_user_id_seq OWNED BY public.voting_user.id;
+
+
+--
+-- TOC entry 4782 (class 2604 OID 16565)
+-- Name: app_user id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.app_user ALTER COLUMN id SET DEFAULT nextval('public.app_user_id_seq'::regclass);
+
+
+--
+-- TOC entry 4781 (class 2604 OID 16540)
+-- Name: choice id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.choice ALTER COLUMN id SET DEFAULT nextval('public.choice_id_seq'::regclass);
+
+
+--
+-- TOC entry 4777 (class 2604 OID 16504)
+-- Name: question id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.question ALTER COLUMN id SET DEFAULT nextval('public.question_id_seq'::regclass);
+
+
+--
+-- TOC entry 4775 (class 2604 OID 16491)
+-- Name: vote id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.vote ALTER COLUMN id SET DEFAULT nextval('public.vote_id_seq'::regclass);
+
+
+--
+-- TOC entry 4779 (class 2604 OID 16523)
+-- Name: voting_user id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.voting_user ALTER COLUMN id SET DEFAULT nextval('public.voting_user_id_seq'::regclass);
+
+
+--
+-- TOC entry 4959 (class 0 OID 16562)
+-- Dependencies: 228
+-- Data for Name: app_user; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.app_user (id, username, password, role) FROM stdin;
+1	admin	admin	ADMIN
+2	user	user	USER
+6	i1@mail.ru	12345	USER
+\.
+
+
+--
+-- TOC entry 4957 (class 0 OID 16537)
+-- Dependencies: 226
+-- Data for Name: choice; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.choice (id, question_id, user_id, choice_user) FROM stdin;
+6	8	5	Ответ1
+7	9	5	Ответ2
+8	10	5	Ответ3
+\.
+
+
+--
+-- TOC entry 4953 (class 0 OID 16501)
+-- Dependencies: 222
+-- Data for Name: question; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.question (id, vote_id, content, date_vote) FROM stdin;
+9	6	Тест вопрос 2	2026-03-31
+10	6	Тест вопрос 3	2026-03-31
+8	6	Тест вопрос1	2026-03-31
+\.
+
+
+--
+-- TOC entry 4951 (class 0 OID 16488)
+-- Dependencies: 220
+-- Data for Name: vote; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.vote (id, title, date_start, date_finish, status) FROM stdin;
+6	Тестовое голосование	2026-03-30	2026-04-02	ACTIVE
+7	Тестовое голосование 2	2026-03-31	2026-04-01	CLOSED
+8	Тестовое голосование 3	2026-03-31	2026-04-03	PLANNED
+\.
+
+
+--
+-- TOC entry 4955 (class 0 OID 16520)
+-- Dependencies: 224
+-- Data for Name: voting_user; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.voting_user (id, last_name, first_name, email, phone, status) FROM stdin;
+5	Иван	Иванов	i1@mail.ru	+79094447700	VOTED
+\.
+
+
+--
+-- TOC entry 4970 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: app_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.app_user_id_seq', 6, true);
+
+
+--
+-- TOC entry 4971 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: choice_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.choice_id_seq', 8, true);
+
+
+--
+-- TOC entry 4972 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: question_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.question_id_seq', 10, true);
+
+
+--
+-- TOC entry 4973 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: vote_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.vote_id_seq', 8, true);
+
+
+--
+-- TOC entry 4974 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: voting_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.voting_user_id_seq', 5, true);
+
+
+--
+-- TOC entry 4797 (class 2606 OID 16572)
+-- Name: app_user app_user_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.app_user
+    ADD CONSTRAINT app_user_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4799 (class 2606 OID 16574)
+-- Name: app_user app_user_username_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.app_user
+    ADD CONSTRAINT app_user_username_key UNIQUE (username);
+
+
+--
+-- TOC entry 4793 (class 2606 OID 16548)
+-- Name: choice choice_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.choice
+    ADD CONSTRAINT choice_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4795 (class 2606 OID 16550)
+-- Name: choice choice_question_id_user_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.choice
+    ADD CONSTRAINT choice_question_id_user_id_key UNIQUE (question_id, user_id);
+
+
+--
+-- TOC entry 4787 (class 2606 OID 16513)
+-- Name: question question_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.question
+    ADD CONSTRAINT question_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4785 (class 2606 OID 16499)
+-- Name: vote vote_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.vote
+    ADD CONSTRAINT vote_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4789 (class 2606 OID 16535)
+-- Name: voting_user voting_user_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.voting_user
+    ADD CONSTRAINT voting_user_email_key UNIQUE (email);
+
+
+--
+-- TOC entry 4791 (class 2606 OID 16533)
+-- Name: voting_user voting_user_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.voting_user
+    ADD CONSTRAINT voting_user_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4801 (class 2606 OID 16551)
+-- Name: choice choice_question_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.choice
+    ADD CONSTRAINT choice_question_id_fkey FOREIGN KEY (question_id) REFERENCES public.question(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4802 (class 2606 OID 16556)
+-- Name: choice choice_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.choice
+    ADD CONSTRAINT choice_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.voting_user(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4800 (class 2606 OID 16514)
+-- Name: question question_vote_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.question
+    ADD CONSTRAINT question_vote_id_fkey FOREIGN KEY (vote_id) REFERENCES public.vote(id) ON DELETE CASCADE;
+
+
+-- Completed on 2026-03-31 00:42:49
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict E6fTEVyPRhEt9EHkj2OyYtYFyNfU08CYPbxns523aNUvJ6AF3F4a0PwzkqZwIRv
+
